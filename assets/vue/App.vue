@@ -1,29 +1,39 @@
 <template>
-  <div id="app">
-    <el-config-provider>
-      <router-view></router-view>
-    </el-config-provider>
-  </div>
+    <el-container class="app">
+        <el-header class="cabecera">
+            <div class="contenedor cabecera__dentro">
+                <router-link to="/" class="marca">Hilvan</router-link>
+            </div>
+        </el-header>
+        <el-main>
+            <div class="contenedor">
+                <router-view :key="$route.fullPath" />
+            </div>
+        </el-main>
+    </el-container>
 </template>
 
-<script>
-export default {
-  name: 'App'
-}
-</script>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: #2c3e50;
-  height: 100vh;
+<style scoped>
+.app {
+    min-height: 100vh;
 }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
+.cabecera {
+    background: var(--el-color-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+}
+
+.cabecera__dentro {
+    width: 100%;
+    display: flex;
+}
+
+.marca {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
 }
 </style>
